@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 국민연금 10년 vs 기초연금 핵심 가이드 | 노후 나침반</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fdf6f5; font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; color: #1f2937; line-height: 1.65; }
+  .top-header { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: #fff; padding: 20px 18px 16px; }
+  .header-inner { max-width: 960px; margin: 0 auto; }
+  .header-top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .brand-title { font-size: 20px; font-weight: 800; }
+  .brand-pill { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab-btn { border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: #fff; color: #0f766e; border-color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+  .main-wrap { max-width: 960px; margin: 22px auto 48px; padding: 0 16px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .sec-title { font-size: 21px; font-weight: 800; color: #0f766e; margin: 0 0 6px; }
+  .sec-sub { font-size: 15px; color: #4b5563; margin: 0 0 18px; }
+  .card { background: #fff; border: 1px solid #d1fae5; border-radius: 14px; padding: 20px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(15, 118, 110, 0.05); }
+  .badge { display: inline-block; background: #ccfbf1; color: #0f766e; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .big-stat { font-size: 23px; font-weight: 800; color: #0f766e; margin: 2px 0 6px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+  .mini-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+  .mini-box h4 { margin: 0 0 6px; font-size: 15px; color: #0f766e; }
+  .mini-box p { margin: 0; font-size: 14px; color: #4b5563; }
+  .tip-banner { background: #fef3c7; border-left: 4px solid #d97706; border-radius: 10px; padding: 14px 16px; font-size: 15px; font-weight: 700; color: #78350f; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15px; }
+  th, td { border: 1px solid #e5e7eb; padding: 11px 12px; text-align: left; }
+  th { background: #f0fdfa; color: #0f766e; font-weight: 700; }
+  .calc-group { margin-bottom: 14px; }
+  .calc-group label { display: block; font-size: 14px; font-weight: 700; color: #374151; margin-bottom: 6px; }
+  .calc-group input, .calc-group select { width: 100%; padding: 11px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; }
+  .calc-result { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; margin-top: 14px; }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #e5e7eb; font-size: 15px; cursor: pointer; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { width: 20px; height: 20px; margin-top: 3px; accent-color: #0f766e; }
+  .cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 22px; }
+  .cta-btn { display: block; text-align: center; padding: 14px 18px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; }
+  .cta-outline { background: #fff; border: 1px solid #0f766e; color: #0f766e; }
+  .cta-solid { background: #0f766e; color: #fff; }
+</style>
+</head>
+<body>
+<header class="top-header">
+  <div class="header-inner">
+    <div class="header-top-row">
+      <div class="brand-title">🧭 2026 국민연금 10년 vs 기초연금 핵심 가이드</div>
+      <div class="brand-pill">노후 나침반</div>
+    </div>
+    <nav class="tab-bar">
+      <button class="tab-btn active" onclick="openTab('summary', this)">📌 핵심요약</button>
+      <button class="tab-btn" onclick="openTab('compare', this)">📊 비교분석</button>
+      <button class="tab-btn" onclick="openTab('strategy', this)">💰 실전전략</button>
+      <button class="tab-btn" onclick="openTab('calc', this)">🧮 계산기</button>
+      <button class="tab-btn" onclick="openTab('caution', this)">⚠️ 주의사항</button>
+      <button class="tab-btn" onclick="openTab('check', this)">✅ 실천체크</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <section id="summary" class="tab-panel active">
+    <h2 class="sec-title">📌 핵심요약</h2>
+    <p class="sec-sub">국민연금 10년만 채우면 기초연금보다 적을 수 있지만, 두 연금은 함께 받을 수 있고 가입 기간이 길수록 확실히 커집니다.</p>
+    <div class="card">
+      <span class="badge">2026년 공식 기준</span>
+      <div class="big-stat">국민연금 10년 약 34.3만 원 vs 기초연금 최대 34.97만 원</div>
+      <p style="margin:0; color:#4b5563;">평균 소득자가 국민연금을 딱 10년 내면 월 약 34만 3,300원, 2026년 기초연금 단독가구 최대액은 월 34만 9,700원입니다.</p>
+    </div>
+    <div class="grid-2">
+      <div class="mini-box">
+        <h4>국민연금 (재산 심사 없음)</h4>
+        <p>집이나 예금이 많아도 100% 지급되며, 매년 물가만큼 올라 평생 나옵니다.</p>
+      </div>
+      <div class="mini-box">
+        <h4>기초연금 (매년 심사)</h4>
+        <p>만 65세 이상 중 소득·재산 하위 70%(단독 월 247만, 부부 395.2만 이하)에게 지급됩니다.</p>
+      </div>
+    </div>
+    <div class="tip-banner">💡 핵심 기억: ① 두 연금은 함께 받는다 ② 2026년 보험료율 인상(9.5%) 전 추납 챙기기 ③ 깎여도 국민연금이 이득!</div>
+  </section>
+
+  <section id="compare" class="tab-panel">
+    <h2 class="sec-title">📊 국민연금 vs 기초연금 한눈에 비교</h2>
+    <p class="sec-sub">두 제도의 성격과 2026년 기준을 비교해 보세요.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>구분</th><th>국민연금 (노령연금)</th><th>기초연금</th></tr></thead>
+        <tbody>
+          <tr><td><b>받는 조건</b></td><td>가입 기간 10년 이상</td><td>만 65세 이상 + 소득·재산 하위 70%</td></tr>
+          <tr><td><b>2026년 기준 금액</b></td><td>10년 평균 약 34만 3,300원</td><td>단독 최대 34만 9,700원 / 부부 55만 9,520원</td></tr>
+          <tr><td><b>재산 심사</b></td><td><b>없음</b> (집·예금 무관)</td><td><b>있음</b> (단독 247만 / 부부 395.2만 이하)</td></tr>
+          <tr><td><b>함께 수령 여부</b></td><td colspan="2"><b>동시 수령 가능</b> (국민연금이 많으면 기초연금 일부 조정 가능)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="strategy" class="tab-panel">
+    <h2 class="sec-title">💰 내 연금 월급 늘리는 실전 전략 3가지</h2>
+    <p class="sec-sub">국민연금 가입 기간을 늘려 노후 월급을 키우는 현실적인 방법입니다.</p>
+    <div class="card">
+      <p><b>1. 못 낸 기간 채우기 (추후 납부)</b><br/>소득이 없어 보험료를 못 냈던 기간을 채워 넣으면 가입 기간이 늘어나 연금이 커집니다.</p>
+      <p><b>2. 만 60세 이후 더 내기 (임의계속가입)</b><br/>10년이 모자라거나 수령액을 더 높이고 싶다면 만 65세 전까지 계속 낼 수 있습니다.</p>
+      <p style="margin-bottom:0;"><b>3. 부부가 함께 가입하기</b><br/>전업주부였던 배우자도 임의가입을 활용하면 부부가 각자 평생 연금을 받습니다.</p>
+    </div>
+  </section>
+
+  <section id="calc" class="tab-panel">
+    <h2 class="sec-title">🧮 내 예상 연금 + 기초연금 대상 미리보기</h2>
+    <p class="sec-sub">가구 형태와 월 소득인정액을 선택해 2026년 기초연금 대상 여부를 확인해 보세요.</p>
+    <div class="card">
+      <div class="calc-group">
+        <label for="household">가구 형태</label>
+        <select id="household" onchange="checkBasic()">
+          <option value="single">혼자 사는 가구 (기준 247만 원 이하 / 최대 34만 9,700원)</option>
+          <option value="couple">부부 가구 (기준 395만 2,000원 이하 / 최대 55만 9,520원)</option>
+        </select>
+      </div>
+      <div class="calc-group">
+        <label for="incomeAmt">내 월 소득인정액 예상 (소득+재산 환산, 만 원)</label>
+        <input type="number" id="incomeAmt" value="180" min="0" max="1000" oninput="checkBasic()" />
+      </div>
+      <div class="calc-result">
+        <div id="basicResult" style="font-weight:700; color:#166534;">2026년 기초연금 선정 기준 안에 들어갑니다!</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="caution" class="tab-panel">
+    <h2 class="sec-title">⚠️ 꼭 기억할 주의사항</h2>
+    <p class="sec-sub">잘못 알고 손해 보지 않도록 2가지만 기억하세요.</p>
+    <div class="card">
+      <p><b>1. 기초연금이 깎일까 봐 국민연금을 안 내는 것은 손해</b><br/>국민연금이 많아져 기초연금이 일부 줄더라도, 국민연금으로 더 받는 금액이 훨씬 큰 경우가 많습니다.</p>
+      <p style="margin-bottom:0;"><b>2. 보험료율은 매년 0.5%씩 오릅니다</b><br/>2026년 9.5%에서 2033년 13%까지 매년 오르므로, 추납을 고민 중이라면 일찍 확인하는 편이 유리합니다.</p>
+    </div>
+  </section>
+
+  <section id="check" class="tab-panel">
+    <h2 class="sec-title">✅ 오늘 바로 확인하는 실천 체크</h2>
+    <p class="sec-sub">하나씩 체크하며 내 연금 상태를 점검해 보세요.</p>
+    <div class="card">
+      <label class="check-item"><input type="checkbox" /> <span>국민연금 앱이나 전화(1355)로 내 가입 기간이 몇 년인지 확인했다.</span></label>
+      <label class="check-item"><input type="checkbox" /> <span>예전에 못 낸 기간(추후 납부 가능 기간)이 있는지 조회해 보았다.</span></label>
+      <label class="check-item"><input type="checkbox" /> <span>배우자의 국민연금 가입 이력도 함께 확인했다.</span></label>
+    </div>
+  </section>
+
+  <div class="cta-row">
+    <a class="cta-btn cta-outline" href="https://blog.naver.com/nohu_nachimban" target="_blank">📖 노후 나침반 블로그 보기</a>
+    <a class="cta-btn cta-solid" href="https://blog.naver.com/BuddyAddForm.naver?blogId=nohu_nachimban" target="_blank">➕ 노후 나침반 이웃 추가하기</a>
+  </div>
+</main>
+
+<script>
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function checkBasic() {
+    const type = document.getElementById('household').value;
+    const amt = Number(document.getElementById('incomeAmt').value) || 0;
+    const limit = type === 'single' ? 247 : 395.2;
+    const maxPay = type === 'single' ? '34만 9,700원' : '55만 9,520원';
+    const el = document.getElementById('basicResult');
+    if (amt <= limit) {
+      el.textContent = `2026년 기준(${limit}만 원 이하)에 해당해 만 65세 이후 월 최대 ${maxPay}을 기대할 수 있습니다. (국민연금과 동시 수령 가능)`;
+    } else {
+      el.textContent = `2026년 기준(${limit}만 원 이하)을 넘어 기초연금은 어려울 수 있지만, 국민연금은 재산과 무관하게 100% 나옵니다.`;
+    }
+  }
+  checkBasic();
+</script>
+</body>
+</html>
