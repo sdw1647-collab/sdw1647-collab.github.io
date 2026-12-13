@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>건강보험료 Q&A 6탭 핵심 가이드 | 노후 나침반</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --teal: #0f766e;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1b365d 0%, #0f4c81 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.35;
+  }
+  header p {
+    margin: 0;
+    font-size: 14px;
+    color: #dbeafe;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 640px) {
+    .tabs { grid-template-columns: repeat(6, 1fr); }
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 11px 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  .panel.active { display: block; }
+  .panel h2 {
+    margin: 0 0 14px;
+    font-size: 19px;
+    color: var(--navy);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 10px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; color: var(--navy); font-weight: 700; }
+  .card-item {
+    border-left: 4px solid var(--teal);
+    background: #f0fdfa;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .warn-item {
+    border-left: 4px solid #dc2626;
+    background: #fef2f2;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .calc-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .calc-box h3 { margin: 0 0 12px; font-size: 16px; color: var(--navy); }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .calc-btn {
+    width: 100%;
+    border: none;
+    background: var(--navy);
+    color: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .result-box {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    font-size: 14.5px;
+    display: none;
+  }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-row input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--navy); }
+  .cta-wrap {
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cta-btn {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+    text-decoration: none;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .cta-primary { background: var(--navy); color: #fff; }
+  .cta-secondary { background: #10b981; color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">노후 나침반 6탭 한눈에 요약</div>
+  <h1>2026~2027 건강보험료 Q&A 핵심 가이드</h1>
+  <p>11월 새 기준부터 피부양자 탈락, 조정 신청, 2027년 요율까지</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(0)">핵심요약</button>
+    <button class="tab-btn" onclick="openTab(1)">비교분석</button>
+    <button class="tab-btn" onclick="openTab(2)">실전전략</button>
+    <button class="tab-btn" onclick="openTab(3)">간단 계산기</button>
+    <button class="tab-btn" onclick="openTab(4)">주의사항</button>
+    <button class="tab-btn" onclick="openTab(5)">실천체크</button>
+  </div>
+
+  <!-- 1. 핵심요약 -->
+  <div class="panel active">
+    <h2>📌 한눈에 보는 2026~2027 건보료 핵심</h2>
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">11월 지역가입 평균</div>
+        <div class="kpi-val">95,860원 (4.0%↑)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">피부양자 소득 문턱</div>
+        <div class="kpi-val">연 2,000만 원</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">2027년 건강보험료율</div>
+        <div class="kpi-val">7.19% (동결)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">2027년 장기요양 비율</div>
+        <div class="kpi-val">건보료의 13.90%</div>
+      </div>
+    </div>
+    <p><b>1. 매년 11월 성적표 교체:</b> 2026년 11월~2027년 10월 지역건보료는 <b>2025년 귀속 소득</b>과 <b>2026년 6월 1일 재산과표</b>로 다시 계산됩니다.</p>
+    <p><b>2. 12월 지역가입 전환:</b> 11월 자료 반영 결과 피부양자 기준을 넘으면 보통 12월 1일 자로 지역가입자로 바뀌어요.</p>
+    <p><b>3. 2027년 고지서 변화:</b> 건강보험료율(7.19%)과 재산점수당 금액(211.5원)은 그대로지만, 장기요양보험료가 세대당 월평균 약 1,100원 오릅니다.</p>
+  </div>
+
+  <!-- 2. 비교분석 -->
+  <div class="panel">
+    <h2>📊 2026년 vs 2027년 보험료 & 피부양자 기준</h2>
+    <table>
+      <tr>
+        <th>구분</th>
+        <th>2026년</th>
+        <th>2027년</th>
+      </tr>
+      <tr>
+        <td><b>건강보험료율</b></td>
+        <td>7.19%</td>
+        <td><b>7.19% (동결)</b></td>
+      </tr>
+      <tr>
+        <td><b>재산점수당 금액</b></td>
+        <td>211.5원</td>
+        <td><b>211.5원 (동결)</b></td>
+      </tr>
+      <tr>
+        <td><b>장기요양 (소득 대비)</b></td>
+        <td>0.9448%</td>
+        <td><b>0.9994% (5.78%↑)</b></td>
+      </tr>
+      <tr>
+        <td><b>장기요양 (건보료 대비)</b></td>
+        <td>약 13.14%</td>
+        <td><b>13.90%</b></td>
+      </tr>
+    </table>
+    <p style="font-size: 13.5px; color: #64748b; margin-top: 10px;">
+      * 피부양자 탈락 기준: 합산소득 연 2,000만 원 초과 / 재산과표 9억 초과(무조건 탈락), 5.4억~9억 사이는 연 소득 1,000만 원 초과 시 탈락.
+    </p>
+  </div>
+
+  <!-- 3. 실전전략 -->
+  <div class="panel">
+    <h2>🛠️ 건보료 고지서가 올랐을 때 줄이는 3가지 전략</h2>
+    <div class="card-item">
+      <b>전략 1. 소득·재산 변동 조정·정산 신청하기</b><br>
+      폐업·휴업, 프리랜서 소득 감소, 집 매각, 확정일자 받은 전·월세 보증금 변동이 있다면 공단 앱(The건강보험)이나 지사·팩스·우편으로 조정을 신청하세요. (휴·폐업 등은 서류 생략 가능)
+    </div>
+    <div class="card-item">
+      <b>전략 2. 주택금융부채(집 대출) 공제 챙기기</b><br>
+      실거주 목적으로 주택을 구입하거나 임차하며 받은 금융권 대출이 있다면 공단에 알려 재산 점수에서 뺄 수 있습니다.
+    </div>
+    <div class="card-item">
+      <b>전략 3. 퇴직 직후라면 '임의계속가입제도' 확인하기</b><br>
+      퇴직 후 지역건보료가 갑자기 너무 많이 나왔다면, 공단 고객센터(1577-1000)에 퇴직 전 직장 건보료 수준으로 낼 수 있는 임의계속가입 대상인지 문의하세요.
+    </div>
+  </div>
+
+  <!-- 4. 간단 계산기 -->
+  <div class="panel">
+    <h2>🧮 내 건보료 간단 계산기</h2>
+
+    <div class="calc-box">
+      <h3>① 피부양자 자격 유지 가능 여부 체크</h3>
+      <div class="field">
+        <label>공적연금 + 근로·기타소득 합계 (연간, 만원)</label>
+        <input type="number" id="c-pension" value="1500" min="0">
+      </div>
+      <div class="field">
+        <label>이자·배당 금융소득 (연간, 만원)</label>
+        <input type="number" id="c-fin" value="400" min="0">
+      </div>
+      <div class="field">
+        <label>사업자등록 / 주택임대소득 여부</label>
+        <select id="c-biz">
+          <option value="none">없음 (또는 미등록 사업소득 500만 원 이하)</option>
+          <option value="yes">사업자등록 후 소득 있음 / 주택임대소득 있음</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>재산세 과세표준 (만원, 공시가격의 약 45~60%)</label>
+        <input type="number" id="c-prop" value="35000" min="0">
+      </div>
+      <button class="calc-btn" onclick="calcDep()">피부양자 자격 확인하기</button>
+      <div class="result-box" id="dep-result"></div>
+    </div>
+
+    <div class="calc-box">
+      <h3>② 2027년 장기요양보험료 계산기</h3>
+      <div class="field">
+        <label>내 월 건강보험료 (원)</label>
+        <input type="number" id="c-hi" value="100000" min="0" step="1000">
+      </div>
+      <button class="calc-btn" onclick="calcLtc()">2027년 장기요양보험료 계산하기</button>
+      <div class="result-box" id="ltc-result"></div>
+    </div>
+  </div>
+
+  <!-- 5. 주의사항 -->
+  <div class="panel">
+    <h2>⚠️ 5070이 자주 놓치는 주의사항</h2>
+    <div class="warn-item">
+      <b>1. 공적연금은 100% 반영됩니다</b><br>
+      지역가입자 보험료를 계산할 때는 연금소득의 일부만 반영하지만, 피부양자 자격을 따질 때는 국민연금·공무원연금 수령액이 전액 합산됩니다. (월 약 167만 원 주의)
+    </div>
+    <div class="warn-item">
+      <b>2. 이자·배당 1,000만 원 넘으면 전액 잡힙니다</b><br>
+      연 1,000만 원 이하일 때는 0원으로 보지만, 1,001만 원이 되면 1만 원이 아니라 1,001만 원 전체가 소득에 더해집니다.
+    </div>
+    <div class="warn-item">
+      <b>3. 한시 경감 할인 종료 & 부부 동반 탈락</b><br>
+      피부양자 탈락자 한시 경감은 2026년 8월분으로 끝났으며, 부부 중 한 사람만 기준을 넘어도 배우자까지 함께 탈락합니다.
+    </div>
+  </div>
+
+  <!-- 6. 실천체크 -->
+  <div class="panel">
+    <h2>✅ 오늘 바로 해볼 실천 체크리스트</h2>
+    <div class="check-row">
+      <input type="checkbox" id="chk1">
+      <label for="chk1"><b>고지서 내역 확인:</b> 11월·12월 고지서가 전월과 달라졌는지, 피부양자에서 지역가입자로 바뀌지 않았는지 확인하기</label>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="chk2">
+      <label for="chk2"><b>예금 만기 분산하기:</b> 내년 이자·배당이 1,000만 원을 넘지 않도록 예금 만기 연도를 나누어 두기</label>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="chk3">
+      <label for="chk3"><b>조정·대출 공제 신청:</b> 올해 휴·폐업, 소득 감소, 집 매각, 실거주 주택 대출이 있다면 공단(1577-1000 또는 앱)에 알리기</label>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="chk4">
+      <label for="chk4"><b>부부 공동 명의 점검:</b> 집이나 임대수입이 한 사람에게 몰려 있다면 부부 각각 기준을 넘는지 미리 점검하기</label>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a class="cta-btn cta-primary" href="https://blog.naver.com/nohu_nachimban" target="_blank">노후 나침반 블로그 보기</a>
+    <a class="cta-btn cta-secondary" href="https://blog.naver.com/BuddyAddForm.naver?blogId=nohu_nachimban" target="_blank">이웃 추가하기</a>
+  </div>
+</div>
+
+<script>
+  function openTab(idx) {
+    const btns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  function calcDep() {
+    const pension = Number(document.getElementById('c-pension').value) || 0;
+    const fin = Number(document.getElementById('c-fin').value) || 0;
+    const biz = document.getElementById('c-biz').value;
+    const prop = Number(document.getElementById('c-prop').value) || 0;
+
+    const countedFin = fin > 1000 ? fin : 0;
+    const totalIncome = pension + countedFin;
+
+    let reasons = [];
+    if (biz === 'yes') reasons.push('사업자등록 후 사업소득 또는 주택임대소득이 있으면 피부양자에서 제외됩니다.');
+    if (totalIncome > 2000) reasons.push(`합산소득(${totalIncome.toLocaleString()}만 원)이 연 2,000만 원을 초과했습니다.`);
+    if (prop > 90000) reasons.push(`재산세 과세표준(${prop.toLocaleString()}만 원)이 9억 원을 초과했습니다.`);
+    else if (prop > 54000 && totalIncome > 1000) reasons.push(`재산과표가 5.4억~9억 구간이면서 합산소득(${totalIncome.toLocaleString()}만 원)이 1,000만 원을 넘었습니다.`);
+
+    const box = document.getElementById('dep-result');
+    box.style.display = 'block';
+    if (reasons.length === 0) {
+      box.style.background = '#ecfdf5';
+      box.style.borderColor = '#a7f3d0';
+      box.innerHTML = `<b>✅ 피부양자 유지 가능권입니다!</b><br>반영 합산소득: ${totalIncome.toLocaleString()}만 원 (금융소득 ${fin > 1000 ? '전액 반영' : '1,000만 원 이하 미반영'})<br><small style="color:#475569;">* 단, 배우자의 소득·재산 요건도 함께 충족해야 합니다.</small>`;
+    } else {
+      box.style.background = '#fef2f2';
+      box.style.borderColor = '#fecaca';
+      box.innerHTML = `<b>⚠️ 피부양자 탈락 가능성이 높습니다.</b><br>${reasons.map(r => '• ' + r).join('<br>')}`;
+    }
+  }
+
+  function calcLtc() {
+    const hi = Number(document.getElementById('c-hi').value) || 0;
+    const ltc2027 = Math.round(hi * 0.1390);
+    const total = hi + ltc2027;
+    const box = document.getElementById('ltc-result');
+    box.style.display = 'block';
+    box.innerHTML = `<b>2027년 예상 고지 금액</b><br>건강보험료: ${hi.toLocaleString()}원 + 장기요양보험료(13.90%): <b>${ltc2027.toLocaleString()}원</b><br>👉 월 합계: <b>${total.toLocaleString()}원</b>`;
+  }
+</script>
+</body>
+</html>
