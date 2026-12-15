@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027년 국민연금 10% 인상 6탭 가이드 | 노후 나침반</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --teal: #0f766e;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1b365d 0%, #0f4c81 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; }
+  header p { margin: 0; font-size: 14px; color: #dbeafe; }
+  .container { max-width: 780px; margin: 0 auto; padding: 18px 16px 48px; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+  @media (min-width: 640px) { .tabs { grid-template-columns: repeat(6, 1fr); } }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 11px 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  .panel.active { display: block; }
+  .panel h2 { margin: 0 0 14px; font-size: 19px; color: var(--navy); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  .kpi-box { background: #f1f5f9; border-radius: 10px; padding: 14px; }
+  .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+  th { background: #f1f5f9; color: var(--navy); font-weight: 700; }
+  .card-item { border-left: 4px solid var(--teal); background: #f0fdfa; padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; }
+  .warn-item { border-left: 4px solid #dc2626; background: #fef2f2; padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; }
+  .calc-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .field input, .field select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+  .calc-btn { width: 100%; border: none; background: var(--navy); color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .result-box { margin-top: 12px; padding: 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 14.5px; display: none; }
+  .check-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+  .check-row:last-child { border-bottom: none; }
+  .check-row input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--navy); }
+  .cta-wrap { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta-btn { flex: 1; min-width: 200px; text-align: center; text-decoration: none; padding: 13px 16px; border-radius: 10px; font-weight: 700; font-size: 15px; }
+  .cta-primary { background: var(--navy); color: #fff; }
+  .cta-secondary { background: #10b981; color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">노후 나침반 6탭 한눈에 요약</div>
+  <h1>2027년 국민연금 10% 인상 대응 가이드</h1>
+  <p>내 월 보험료 변화부터 50%·75% 지원 제도, 은퇴 후 감액 기준까지</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(0)">핵심요약</button>
+    <button class="tab-btn" onclick="openTab(1)">비교분석</button>
+    <button class="tab-btn" onclick="openTab(2)">실전전략</button>
+    <button class="tab-btn" onclick="openTab(3)">간단 계산기</button>
+    <button class="tab-btn" onclick="openTab(4)">주의사항</button>
+    <button class="tab-btn" onclick="openTab(5)">실천체크</button>
+  </div>
+
+  <!-- 1. 핵심요약 -->
+  <div class="panel active">
+    <h2>📌 한눈에 보는 2027년 국민연금 변화</h2>
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">2027년 전체 보험료율</div>
+        <div class="kpi-val">10.0% (0.5%p↑)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">소득대체율 (2026~)</div>
+        <div class="kpi-val">43.0%</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">저소득 지역 50% 지원</div>
+        <div class="kpi-val">월 100만 원 미만 확대안</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">일해도 안 깎이는 소득</div>
+        <div class="kpi-val">월 약 519만 원 미만</div>
+      </div>
+    </div>
+    <p><b>1. 직장인 vs 지역가입자:</b> 직장인은 회사와 반반(각 5%) 내지만, 지역가입자는 10%를 혼자 내므로 인상 체감이 두 배입니다.</p>
+    <p><b>2. 나라 지원 제도 활용:</b> 저소득 지역가입자(50% 지원)와 실업크레딧(75% 지원)을 챙기면 부담을 크게 줄일 수 있어요.</p>
+    <p><b>3. 은퇴 후 근로 소득:</b> 월 약 519만 원 미만까지는 일을 해도 노령연금이 깎이지 않습니다.</p>
+  </div>
+
+  <!-- 2. 비교분석 -->
+  <div class="panel">
+    <h2>📊 월 소득별 2026년 vs 2027년 본인 부담 비교</h2>
+    <table>
+      <tr>
+        <th>기준소득월액</th>
+        <th>직장인 본인 (26→27년)</th>
+        <th>지역가입자 (26→27년)</th>
+      </tr>
+      <tr>
+        <td><b>200만 원</b></td>
+        <td>95,000원 → <b>100,000원</b> (+5,000원)</td>
+        <td>190,000원 → <b>200,000원</b> (+10,000원)</td>
+      </tr>
+      <tr>
+        <td><b>300만 원</b></td>
+        <td>142,500원 → <b>150,000원</b> (+7,500원)</td>
+        <td>285,000원 → <b>300,000원</b> (+15,000원)</td>
+      </tr>
+      <tr>
+        <td><b>500만 원</b></td>
+        <td>237,500원 → <b>250,000원</b> (+12,500원)</td>
+        <td>475,000원 → <b>500,000원</b> (+25,000원)</td>
+      </tr>
+      <tr>
+        <td><b>659만 원(상한)</b></td>
+        <td>313,020원 → <b>329,500원</b></td>
+        <td>626,050원 → <b>659,000원</b></td>
+      </tr>
+    </table>
+    <p style="font-size: 13px; color: #64748b; margin-top: 8px;">* 2026년 7월~2027년 6월 기준소득월액 상한 659만 원, 하한 41만 원 적용 기준.</p>
+  </div>
+
+  <!-- 3. 실전전략 -->
+  <div class="panel">
+    <h2>🛠️ 부담을 줄이고 연금을 지키는 3가지 전략</h2>
+    <div class="card-item">
+      <b>전략 1. 기준소득월액 조정 신청하기</b><br>
+      올해 소득이 작년보다 줄었다면 휴·폐업 사실증명원이나 소득금액증명원을 국민연금공단에 제출하세요. 접수한 다음 달부터 보험료를 낮춰 줍니다.
+    </div>
+    <div class="card-item">
+      <b>전략 2. 저소득 지원(50%) & 실업크레딧(75%) 챙기기</b><br>
+      생애 최대 12개월간 보험료 절반을 지원받는 저소득 지역가입자 지원과, 구직급여 중 75%를 지원받는 실업크레딧을 놓치지 마세요.
+    </div>
+    <div class="card-item">
+      <b>전략 3. 납부예외는 최후의 수단으로</b><br>
+      수입이 전혀 없을 땐 납부예외로 잠시 멈출 수 있지만, 그 기간은 가입 기간에서 빠지므로 여력이 생기면 추납으로 채우는 편이 유리합니다.
+    </div>
+  </div>
+
+  <!-- 4. 간단 계산기 -->
+  <div class="panel">
+    <h2>🧮 2027년 내 국민연금 보험료 계산기</h2>
+    <div class="calc-box">
+      <div class="field">
+        <label>가입 구분</label>
+        <select id="p-type">
+          <option value="work">직장가입자 (회사와 50:50 부담)</option>
+          <option value="local">지역·임의가입자 (본인 100% 부담)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>내 월 소득 (만 원, 예: 300)</label>
+        <input type="number" id="p-inc" value="300" min="41" step="10">
+      </div>
+      <button class="calc-btn" onclick="calcPension()">2027년 보험료 계산하기</button>
+      <div class="result-box" id="p-result"></div>
+    </div>
+  </div>
+
+  <!-- 5. 주의사항 -->
+  <div class="panel">
+    <h2>⚠️ 5070이 꼭 알아둘 주의사항</h2>
+    <div class="warn-item">
+      <b>1. 생애 12개월 지원 한도 확인</b><br>
+      저소득 지역가입자 보험료 50% 지원과 실업크레딧은 각각 생애 최대 12개월까지 지원됩니다. 이미 12개월을 다 썼다면 추가 지원이 어렵습니다.
+    </div>
+    <div class="warn-item">
+      <b>2. 2033년까지 매년 0.5%p씩 인상</b><br>
+      2027년 10%에서 멈추지 않고 2033년 13%까지 매년 0.5%p씩 오르므로, 장기적인 은퇴 자금 계획을 세울 때 함께 반영해야 합니다.
+    </div>
+    <div class="warn-item">
+      <b>3. 이미 연금 받는 수급자 금액은 불변</b><br>
+      소득대체율 43% 상향은 2026년 1월 이후 새로 쌓이는 가입 기간에만 적용되며, 이미 연금을 받고 계신 분들의 기존 수령액이 바뀌진 않습니다.
+    </div>
+  </div>
+
+  <!-- 6. 실천체크 -->
+  <div class="panel">
+    <h2>✅ 오늘 바로 해볼 실천 체크리스트</h2>
+    <div class="check-row">
+      <input type="checkbox" id="chk1">
+      <label for="chk1"><b>내 곁에 국민연금 앱 확인:</b> 현재 내 기준소득월액과 예상 연금 수령액 조회하기</label>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="chk2">
+      <label for="chk2"><b>소득 변동 시 조정 신청:</b> 작년보다 수입이 줄었다면 공단(1355)에 기준소득월액 변경 문의하기</label>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="chk3">
+      <label for="chk3"><b>지원 대상 여부 체크:</b> 저소득 지역가입자(50% 지원) 또는 구직급여 중 실업크레딧(75% 지원) 해당 여부 확인하기</label>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="chk4">
+      <label for="chk4"><b>은퇴 후 재취업 안심하기:</b> 월 약 519만 원 미만 소득이면 노령연금 감액 걱정이 없음을 기억하기</label>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a class="cta-btn cta-primary" href="https://blog.naver.com/nohu_nachimban" target="_blank">노후 나침반 블로그 보기</a>
+    <a class="cta-btn cta-secondary" href="https://blog.naver.com/BuddyAddForm.naver?blogId=nohu_nachimban" target="_blank">이웃 추가하기</a>
+  </div>
+</div>
+
+<script>
+  function openTab(idx) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  function calcPension() {
+    const type = document.getElementById('p-type').value;
+    let incMan = Number(document.getElementById('p-inc').value) || 0;
+    if (incMan < 41) incMan = 41;
+    if (incMan > 659) incMan = 659;
+    const baseWon = incMan * 10000;
+
+    const rate26 = type === 'work' ? 0.0475 : 0.095;
+    const rate27 = type === 'work' ? 0.05 : 0.10;
+
+    const pay26 = Math.round(baseWon * rate26);
+    const pay27 = Math.round(baseWon * rate27);
+    const diff = pay27 - pay26;
+
+    let extra = '';
+    if (type === 'local' && incMan < 100) {
+      extra = `<br><span style="color:#0f766e; font-weight:700;">💡 2027년 기준소득 100만 원 미만 확대안 적용 시, 재산·종합소득 요건 충족하면 국가 50% 지원(월 ${Math.round(pay27/2).toLocaleString()}원 부담) 대상이 될 수 있어요!</span>`;
+    }
+
+    const box = document.getElementById('p-result');
+    box.style.display = 'block';
+    box.innerHTML = `<b>적용 기준소득월액: ${incMan}만 원</b> (상한 659만 / 하한 41만)<br>• 2026년 월 보험료: ${pay26.toLocaleString()}원<br>• 2027년 월 보험료: <b>${pay27.toLocaleString()}원</b><br>👉 월 증가액: <b>+${diff.toLocaleString()}원</b> (연 +${(diff * 12).toLocaleString()}원)${extra}`;
+  }
+</script>
+</body>
+</html>
