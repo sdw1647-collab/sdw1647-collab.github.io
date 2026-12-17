@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>노후 나침반 · 6탭 요약 모음</title>
+<meta name="description" content="노후 나침반 블로그 글을 6개 탭으로 나눠 읽는 모바일 요약 모음. 연금·건강보험·세금·건강 이야기를 휴대폰에서 편하게.">
+<style>
+  :root {
+    --navy: #1b365d;
+    --teal: #0f766e;
+    --accent: #b45309;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  header {
+    background: linear-gradient(135deg, #1b365d 0%, #0f4c81 100%);
+    color: #fff;
+    padding: 34px 20px 30px;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin-bottom: 12px;
+  }
+  header h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.4; }
+  header p { margin: 0 auto; max-width: 460px; font-size: 15.5px; color: #dbeafe; }
+  .container { max-width: 620px; margin: 0 auto; padding: 22px 16px 56px; }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.4px;
+    margin: 26px 4px 12px;
+  }
+  .section-title:first-child { margin-top: 4px; }
+
+  a.card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 18px 18px;
+    margin-bottom: 14px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+    position: relative;
+  }
+  a.card:hover, a.card:focus {
+    border-color: var(--navy);
+    box-shadow: 0 6px 18px rgba(27, 54, 93, 0.12);
+    transform: translateY(-1px);
+  }
+  a.card:active { transform: none; }
+  .card .top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .card .icon {
+    width: 40px; height: 40px; flex: 0 0 40px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px;
+    background: #eef6f5;
+    border-radius: 12px;
+  }
+  .card .tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent);
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+  }
+  .card .cat {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--teal);
+    background: #e6f4f1;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 18.5px;
+    line-height: 1.45;
+    color: var(--navy);
+    padding-right: 4px;
+  }
+  .card p { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
+  .card .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--teal);
+  }
+  .card .go::after { content: "→"; }
+
+  .note {
+    margin-top: 30px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .note strong { color: var(--text); }
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: #94a3b8;
+    padding: 8px 16px 40px;
+    line-height: 1.7;
+  }
+  footer a { color: #94a3b8; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">노후 나침반</div>
+  <h1>6탭 요약 모음</h1>
+  <p>연금·건강보험·세금·건강 이야기를 6개 탭으로 나눠 읽는 모바일 요약입니다. 궁금한 제목을 누르면 바로 열립니다.</p>
+</header>
+
+<div class="container">
+
+  <div class="section-title">새로 올린 요약</div>
+
+  <a class="card" href="2027-insurance/">
+    <div class="top">
+      <div class="icon">📋</div>
+      <span class="tag">NEW</span>
+      <span class="cat">연금·건강보험</span>
+    </div>
+    <h2>2027년 보험료·연금 문턱 총정리</h2>
+    <p>2027년에 달라지는 건강보험료와 연금 기준, 내가 해당되는지 6개 탭으로 확인하세요.</p>
+    <span class="go">6탭 요약 열기</span>
+  </a>
+
+  <a class="card" href="winter-bp/">
+    <div class="top">
+      <div class="icon">🩺</div>
+      <span class="tag">NEW</span>
+      <span class="cat">건강</span>
+    </div>
+    <h2>겨울철 혈압·혈관 지키는 식탁 총정리</h2>
+    <p>추운 겨울에 혈압이 오르는 이유와 혈관을 지키는 식사법을 6개 탭으로 정리했습니다.</p>
+    <span class="go">6탭 요약 열기</span>
+  </a>
+
+  <div class="section-title">지난 요약</div>
+
+  <a class="card" href="pension-2027-10percent.html">
+    <div class="top">
+      <div class="icon">💰</div>
+      <span class="cat">연금</span>
+    </div>
+    <h2>2027년 국민연금 10% 인상</h2>
+    <p>2027년 국민연금이 10% 오른다는 이야기, 무엇이 어떻게 달라지는지 6개 탭으로.</p>
+    <span class="go">6탭 가이드 열기</span>
+  </a>
+
+  <a class="card" href="health-adjust.html">
+    <div class="top">
+      <div class="icon">🧾</div>
+      <span class="cat">건강보험</span>
+    </div>
+    <h2>건강보험료 조정신청</h2>
+    <p>건강보험료가 부담스러울 때 조정신청을 하는 방법과 조건을 6개 탭으로.</p>
+    <span class="go">6탭 요약 열기</span>
+  </a>
+
+  <a class="card" href="health-insurance-qa.html">
+    <div class="top">
+      <div class="icon">❓</div>
+      <span class="cat">건강보험</span>
+    </div>
+    <h2>건강보험료 Q&amp;A 핵심 가이드</h2>
+    <p>건강보험료에 대해 가장 많이 묻는 질문들을 6개 탭으로 모았습니다.</p>
+    <span class="go">6탭 가이드 열기</span>
+  </a>
+
+  <a class="card" href="one-house-rent.html">
+    <div class="top">
+      <div class="icon">🏠</div>
+      <span class="cat">세금</span>
+    </div>
+    <h2>1주택 임대 세금·건보료</h2>
+    <p>집 한 채를 임대할 때 생기는 세금과 건강보험료 문제를 6개 탭으로.</p>
+    <span class="go">6탭 요약 열기</span>
+  </a>
+
+  <a class="card" href="pension-vs-basic.html">
+    <div class="top">
+      <div class="icon">⚖️</div>
+      <span class="cat">연금</span>
+    </div>
+    <h2>국민연금 10년 vs 기초연금</h2>
+    <p>국민연금 10년을 채우는 것과 기초연금을 받는 것, 무엇이 다른지 6개 탭으로.</p>
+    <span class="go">6탭 가이드 열기</span>
+  </a>
+
+  <a class="card" href="retirement-65-pension-gap.html">
+    <div class="top">
+      <div class="icon">🗓️</div>
+      <span class="cat">연금</span>
+    </div>
+    <h2>65세 정년 연장 &amp; 연금 공백기</h2>
+    <p>정년이 65세로 늘어나면서 생기는 소득과 연금 사이의 빈 구간을 6개 탭으로.</p>
+    <span class="go">6탭 가이드 열기</span>
+  </a>
+
+  <div class="note">
+    <strong>보는 방법</strong><br>
+    휴대폰에서는 위쪽 탭 버튼을 눌러 6개 주제를 넘겨 보시면 됩니다. 글자가 작게 보이면 두 손가락으로 벌려 확대하세요.
+  </div>
+
+</div>
+
+<footer>
+  노후 나침반 · 5070 세대를 위한 생활 정보<br>
+  블로그 <a href="https://blog.naver.com/nohu_nachimban">blog.naver.com/nohu_nachimban</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="2027년 국민연금·건강보험·기초연금 변화를 6개 탭으로 정리했습니다. 확인일 2026년 12월 16일.">
+<title>2027 보험료·연금 문턱 6탭 요약 | 노후 나침반</title>
+<style>
+  :root {
+    --navy: #1a237e;
+    --navy-soft: #3949ab;
+    --red: #c62828;
+    --orange: #e65100;
+    --yellow: #fff9c4;
+    --cream: #fffdf7;
+    --line: #e3e6ef;
+    --ink: #23272f;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    word-break: keep-all;
+  }
+  .page { max-width: 680px; margin: 0 auto; padding: 0 0 48px; }
+  header.hero {
+    background: linear-gradient(160deg, #1a237e 0%, #283593 62%, #3949ab 100%);
+    color: #fff;
+    padding: 26px 20px 22px;
+    border-radius: 0 0 18px 18px;
+  }
+  .hero .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 23px;
+    line-height: 1.4;
+    font-weight: 800;
+  }
+  .hero p { margin: 0; font-size: 14px; line-height: 1.7; color: #e8eaf6; }
+  .tabbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 14px 16px 0;
+    scrollbar-width: none;
+  }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #374151;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .tab[aria-selected="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .tab:focus-visible { outline: 3px solid #7986cb; outline-offset: 2px; }
+  .panel { padding: 18px 18px 0; }
+  .panel[hidden] { display: none; }
+  .panel h2 {
+    font-size: 19px;
+    margin: 4px 0 14px;
+    color: var(--navy);
+    line-height: 1.45;
+  }
+  .panel h3 {
+    font-size: 16px;
+    margin: 20px 0 8px;
+    color: #37474f;
+  }
+  .panel p { margin: 0 0 12px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 16px 14px;
+    margin: 0 0 12px;
+  }
+  .card .label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  .label.ok { background: #e8f5e9; color: #1b5e20; }
+  .label.wait { background: #fff3e0; color: var(--orange); }
+  .card .big {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1.4;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .card .sub { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0; }
+  .highlight {
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  .warn { color: var(--orange); font-weight: 800; }
+  .num { color: var(--red); font-weight: 800; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin: 0 0 14px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 800;
+    color: #455a64;
+    padding: 0 0 8px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4f6fb; font-weight: 800; color: #37474f; }
+  tr:last-child td { border-bottom: 0; }
+  td.right, th.right { text-align: right; }
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin: 0 0 14px;
+  }
+  ul.checks { list-style: none; margin: 0 0 14px; padding: 0; }
+  ul.checks li { margin: 0 0 8px; }
+  ul.checks button {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    text-align: left;
+    font: inherit;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 13px;
+    cursor: pointer;
+  }
+  ul.checks button .box {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border: 2px solid #b0bec5;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 18px;
+    text-align: center;
+    color: #fff;
+  }
+  ul.checks button[aria-pressed="true"] { border-color: #1b5e20; background: #f1f8e9; }
+  ul.checks button[aria-pressed="true"] .box { background: #2e7d32; border-color: #2e7d32; }
+  ul.checks button[aria-pressed="true"] .box::after { content: "✓"; }
+  .sources { font-size: 14px; line-height: 1.8; padding-left: 18px; margin: 0 0 14px; }
+  .sources li { margin-bottom: 8px; }
+  .sources a { color: var(--navy-soft); text-decoration: underline; word-break: break-all; }
+  footer.foot {
+    margin: 26px 18px 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  @media (max-width: 360px) {
+    .hero h1 { font-size: 21px; }
+    .panel, .tabbar { padding-left: 14px; padding-right: 14px; }
+    table { font-size: 14px; }
+  }
+  @media print {
+    .tabbar { display: none; }
+    .panel[hidden] { display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <span class="kicker">노후 나침반 · 6탭 요약</span>
+    <h1>2027년 보험료·연금 문턱<br>6개 탭으로 한눈에</h1>
+    <p>확인일 2026년 12월 16일 · 확정된 것과 아직 아닌 것을 나눠서 정리했습니다.</p>
+  </header>
+
+  <div class="tabbar" role="tablist" aria-label="2027 보험료·연금 요약">
+    <button class="tab" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" type="button">① 한눈에 요약</button>
+    <button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" type="button">② 2027 보험료</button>
+    <button class="tab" id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" type="button">③ 문턱 3개</button>
+    <button class="tab" id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" type="button">④ 55~59세</button>
+    <button class="tab" id="tab-5" role="tab" aria-selected="false" aria-controls="panel-5" type="button">⑤ 60세 이후</button>
+    <button class="tab" id="tab-6" role="tab" aria-selected="false" aria-controls="panel-6" type="button">⑥ 출처·주의</button>
+  </div>
+
+  <main>
+
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+      <h2>한눈에 요약</h2>
+
+      <div class="card">
+        <span class="label ok">확정</span>
+        <span class="big">국민연금 9.5% → 10%</span>
+        <p class="sub">2027년 1월분부터. 직장가입자는 회사 5%·본인 5%, 지역가입자와 임의계속가입자는 10% 전액 본인 부담입니다.</p>
+      </div>
+
+      <div class="card">
+        <span class="label ok">확정</span>
+        <span class="big">건보료율 7.19% 동결</span>
+        <p class="sub">다만 장기요양보험료율이 0.9994%로 올라 실제 고지 금액은 조금 늘어납니다. 세대당 월평균 +1,100원입니다.</p>
+      </div>
+
+      <div class="card">
+        <span class="label wait">국회 진행 중</span>
+        <span class="big">기초연금 차등지급</span>
+        <p class="sub">12월 7일 복지위 통과, 법사위·본회의가 남았습니다. 12월 22일·29일 본회의 예정. 금액은 아직 '예정'입니다.</p>
+      </div>
+
+      <p><span class="highlight">올해 안에 확인할 것은 두 가지입니다.</span> 내 국민연금 가입기간과, 내 소득 합계입니다.</p>
+      <p class="note">가입기간 120개월, 소득 합계 연 2,000만 원. 이 두 문턱이 2027년 변화의 대부분을 가릅니다.</p>
+    </section>
+
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <h2>2027년 보험료 변화</h2>
+
+      <h3>국민연금</h3>
+      <p>보험료율이 <span class="num">9.5%에서 10%</span>로 0.5%포인트 오릅니다. 2033년 13%까지 매년 0.5%포인트씩 오릅니다.</p>
+
+      <table>
+        <caption>월 소득 300만 원 기준 (2027년 1월분부터)</caption>
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col" class="right">2026년</th>
+            <th scope="col" class="right">2027년</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>직장가입자 본인</td>
+            <td class="right">142,500원</td>
+            <td class="right">150,000원</td>
+          </tr>
+          <tr>
+            <td>지역가입자</td>
+            <td class="right">285,000원</td>
+            <td class="right">300,000원</td>
+          </tr>
+          <tr>
+            <td>연간 차이</td>
+            <td class="right">-</td>
+            <td class="right">직장 9만 원<br>지역 18만 원</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">기준소득월액 상·하한은 2027년 6월분까지 41만 원~659만 원입니다. 상한에 걸리면 월 659,000원이 됩니다.</p>
+
+      <h3>건강보험</h3>
+      <p>2027년 건강보험료율은 <span class="num">7.19%로 동결</span>입니다. 지역가입자 재산부과점수당 금액도 211.5원 그대로입니다.</p>
+      <p>그런데 고지서에는 장기요양보험료가 함께 찍힙니다. 이 요율이 <span class="num">0.9448%에서 0.9994%</span>로 올랐습니다.</p>
+
+      <table>
+        <caption>월 보수 300만 원 직장가입자 (본인 부담)</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col" class="right">2026년</th>
+            <th scope="col" class="right">2027년</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>건강보험료</td>
+            <td class="right">215,700원</td>
+            <td class="right">215,700원</td>
+          </tr>
+          <tr>
+            <td>장기요양보험료</td>
+            <td class="right">28,340원</td>
+            <td class="right">29,980원</td>
+          </tr>
+          <tr>
+            <td>본인 부담 차이</td>
+            <td class="right">-</td>
+            <td class="right">약 <span class="num">820원</span> 증가</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="warn">건보료율이 그대로여도, 장기요양보험료 때문에 실제 고지 금액은 오릅니다.</p>
+      <p class="note">계산 예시입니다. 실제 고지서는 가입자 유형과 보수에 따라 다릅니다.</p>
+    </section>
+
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <h2>기초연금과 문턱 3개</h2>
+
+      <div class="card">
+        <span class="label wait">국회 진행 중</span>
+        <p class="sub">2027년 예산은 12월 2일 확정(25조 7,539억 원)됐지만, 차등지급의 근거 법은 12월 7일 복지위 통과 단계입니다. 선정기준액·기준연금액 고시는 12월 31일까지 예정입니다.</p>
+      </div>
+
+      <table>
+        <caption>개편안 기준 지급액 (2027년 4월 시행 목표)</caption>
+        <thead>
+          <tr>
+            <th scope="col">소득 구간</th>
+            <th scope="col" class="right">한 사람</th>
+            <th scope="col" class="right">부부 합산</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>하위 30% 이하</td>
+            <td class="right">38만 원</td>
+            <td class="right">68만 4,000원</td>
+          </tr>
+          <tr>
+            <td>30~45%</td>
+            <td class="right">35만 9,000원</td>
+            <td class="right">64만 6,000원</td>
+          </tr>
+          <tr>
+            <td>45~70%</td>
+            <td class="right">34만 9,700원</td>
+            <td class="right">56만 원</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">부부 감액은 소득 하위 45% 이하만 20%에서 10%로 완화됩니다. 45%를 넘으면 20% 감액이 이어집니다.</p>
+
+      <h3>문턱 ① 가입기간 10년 · 120개월</h3>
+      <p>국민연금은 10년 이상 가입해야 노령연금이 나옵니다. 모자라면 반환일시금이 됩니다.</p>
+
+      <h3>문턱 ② 합산소득 연 2,000만 원</h3>
+      <p>건강보험 피부양자 유지 기준입니다. 월로 나누면 약 <span class="num">166만 7,000원</span>입니다.</p>
+      <p>재산세 과세표준이 5억 4,000만 원을 넘으면 이 선이 연 1,000만 원으로 내려갑니다.</p>
+
+      <h3>문턱 ③ 소득 하위 45% · 국민연금 52만 4,550원</h3>
+      <p>기초연금 구간 경계입니다. 국민연금 월액이 <span class="num">52만 4,550원</span>(기준연금액의 150%)을 넘으면 감액을 따져 봅니다.</p>
+      <p>감액이 되어도 기초연금은 17만 4,850원 아래로 내려가지 않습니다.</p>
+    </section>
+
+    <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <h2>만 55~59세 체크</h2>
+      <p>소득이 가장 크게 움직이는 시기입니다. 보험료도 여기서 갈립니다.</p>
+
+      <ul class="checks">
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>7월 기준소득월액 정기결정 내용을 확인했다</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>작년보다 소득이 줄었다면 7월 전에 신고했다</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>실직·폐업 시 납부예외 신청이 가능한 것을 안다</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>내 국민연금 가입기간(개월)을 숫자로 알고 있다</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>배우자와 소득 합계를 한 번 계산해 봤다</span></button></li>
+      </ul>
+
+      <p class="warn">국민연금은 7월에 작년 소득으로 1년치 보험료가 정해집니다. 소득이 줄었는데 그대로 두면 실제보다 많이 냅니다.</p>
+      <p class="note">가입기간 확인은 국민연금공단 1355 또는 '내 곁에 국민연금' 앱에서 할 수 있습니다.</p>
+    </section>
+
+    <section class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+      <h2>만 60세 이후 체크</h2>
+
+      <h3>60~64세, 연금 개시 전</h3>
+      <ul class="checks">
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>가입기간이 120개월을 넘는지 확인했다</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>10년이 안 되면 임의계속가입(65세 전까지)을 검토했다</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>비는 기간은 추납으로 메울 수 있다는 것을 안다</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>배우자 피부양자와 임의계속가입을 함께 계산해 봤다</span></button></li>
+      </ul>
+
+      <p>10년이 넘으면 계산이 달라집니다. 피부양자로 들어가면 보험료는 0원이지만 연 2,000만 원 문턱에 걸릴 수 있습니다.</p>
+      <p class="warn">보험료와 연금을 따로 보면 손해를 놓칩니다. 두 가지를 같이 계산해야 합니다.</p>
+
+      <h3>65세 이상, 그리고 진입 예정</h3>
+      <p>개편이 확정되면 2027년 4월부터 새 금액이 적용될 예정입니다. 구간을 가르는 소득인정액 기준은 12월 31일 고시로 확인하세요.</p>
+      <p class="warn">확정 전에 집이나 재산을 서둘러 옮기지 마세요. 자녀 집에 살면 무료임차소득(시가표준액 6억 원 이상)이 잡히고, 증여세와 가족 갈등까지 생길 수 있습니다.</p>
+      <p class="note">2026년 기준 선정기준액은 단독가구 월 247만 원, 부부가구 395만 2,000원입니다.</p>
+    </section>
+
+    <section class="panel" id="panel-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+      <h2>공식 출처와 주의</h2>
+
+      <ol class="sources">
+        <li>보건복지부, 2027년 건강보험료율 7.19% 동결 (2026.9.8 건정심) — <a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1487279&amp;mid=a10503000000" target="_blank" rel="noopener noreferrer">보도자료</a></li>
+        <li>보건복지부, 2027년도 장기요양보험료율 0.9994% (2026.10.30 장기요양위원회) — <a href="https://www.mohw.go.kr/gallery.es?act=view&amp;b_list=12&amp;bid=0003&amp;list_no=380579&amp;mid=a10505000000&amp;nPage=1" target="_blank" rel="noopener noreferrer">현장앨범</a></li>
+        <li>국민연금공단, 국민연금법 일부개정법률 공포·시행 안내 (2025.4.2) — <a href="https://www.nps.or.kr/pnsinfo/databbs/getOHAF0275M1Detail.do?menuId=MN24000997&amp;pstId=LA202500000000030589" target="_blank" rel="noopener noreferrer">공단 안내</a></li>
+        <li>보건복지부고시 제2026-31호, 국민연금 기준소득월액 하한·상한 — <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000274228" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+        <li>보건복지부고시 제2026-156호, 2026년 선정기준액·기준연금액 — <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000283276&amp;chrClsCd=010202" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+        <li>국회 보건복지위원회, 기초연금법 일부개정법률안 의결 (2026.12.7) — <a href="https://www.yna.co.kr/view/AKR20261207141300001" target="_blank" rel="noopener noreferrer">연합뉴스</a></li>
+        <li>국민건강보험공단, 피부양자 소득·재산요건 — <a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener noreferrer">공단 안내</a></li>
+      </ol>
+
+      <p class="warn">기초연금 금액과 시행 시기는 아직 확정이 아닙니다.</p>
+      <p>법사위와 본회의 결과, 12월 31일 고시에 따라 달라질 수 있습니다. 개인별 금액은 소득인정액과 감액 요건에 따라 다릅니다.</p>
+      <p class="note">이 페이지는 2026년 12월 16일 기준으로 확인한 내용을 정리한 것입니다. 최종 확인은 보건복지부, 복지로, 국민연금공단(1355)에서 하세요.</p>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    노후 나침반 · 2027 보험료·연금 문턱 6탭 요약<br>
+    확인일 2026년 12월 16일 · 일반 정보이며 개인별 상황에 따라 달라질 수 있습니다.
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activate(index, focusTab) {
+      tabs.forEach(function (tab, i) {
+        var selected = i === index;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+        panels[i].hidden = !selected;
+      });
+      if (focusTab) {
+        tabs[index].focus();
+      }
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.setAttribute('tabindex', i === 0 ? '0' : '-1');
+      tab.addEventListener('click', function () {
+        activate(i, false);
+      });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight') { next = (i + 1) % tabs.length; }
+        if (event.key === 'ArrowLeft') { next = (i - 1 + tabs.length) % tabs.length; }
+        if (event.key === 'Home') { next = 0; }
+        if (event.key === 'End') { next = tabs.length - 1; }
+        if (next !== null) {
+          event.preventDefault();
+          activate(next, true);
+        }
+      });
+    });
+
+    document.querySelectorAll('ul.checks button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var pressed = button.getAttribute('aria-pressed') === 'true';
+        button.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

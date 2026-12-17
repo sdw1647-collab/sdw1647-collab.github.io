@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="겨울철 혈압·혈관을 지키는 식탁 — 소금 5g, 제철 음식 5가지, 혈압약 주의사항을 6개 탭으로 정리했습니다. 확인일 2026년 12월 17일.">
+<title>겨울철 혈압·혈관 식탁 6탭 요약 | 노후 나침반</title>
+<style>
+  :root {
+    --navy: #1a237e;
+    --navy-soft: #3949ab;
+    --red: #c62828;
+    --orange: #e65100;
+    --yellow: #fff9c4;
+    --cream: #fffdf7;
+    --line: #e3e6ef;
+    --ink: #23272f;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    word-break: keep-all;
+  }
+  .page { max-width: 680px; margin: 0 auto; padding: 0 0 48px; }
+  header.hero {
+    background: linear-gradient(160deg, #1a237e 0%, #283593 62%, #3949ab 100%);
+    color: #fff;
+    padding: 26px 20px 22px;
+    border-radius: 0 0 18px 18px;
+  }
+  .hero .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 23px;
+    line-height: 1.4;
+    font-weight: 800;
+  }
+  .hero p { margin: 0; font-size: 14px; line-height: 1.7; color: #e8eaf6; }
+  .tabbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 14px 16px 0;
+    scrollbar-width: none;
+  }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #374151;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .tab[aria-selected="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .tab:focus-visible { outline: 3px solid #7986cb; outline-offset: 2px; }
+  .panel { padding: 18px 18px 0; }
+  .panel[hidden] { display: none; }
+  .panel h2 {
+    font-size: 19px;
+    margin: 4px 0 14px;
+    color: var(--navy);
+    line-height: 1.45;
+  }
+  .panel h3 {
+    font-size: 16px;
+    margin: 20px 0 8px;
+    color: #37474f;
+  }
+  .panel p { margin: 0 0 12px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 16px 14px;
+    margin: 0 0 12px;
+  }
+  .card .label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  .label.ok { background: #e8f5e9; color: #1b5e20; }
+  .label.wait { background: #fff3e0; color: var(--orange); }
+  .card .big {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1.4;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .card .sub { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0; }
+  .highlight {
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  .warn { color: var(--orange); font-weight: 800; }
+  .num { color: var(--red); font-weight: 800; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin: 0 0 14px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 800;
+    color: #455a64;
+    padding: 0 0 8px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4f6fb; font-weight: 800; color: #37474f; }
+  tr:last-child td { border-bottom: 0; }
+  td.right, th.right { text-align: right; }
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin: 0 0 14px;
+  }
+  ul.checks { list-style: none; margin: 0 0 14px; padding: 0; }
+  ul.checks li { margin: 0 0 8px; }
+  ul.checks button {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    text-align: left;
+    font: inherit;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 13px;
+    cursor: pointer;
+  }
+  ul.checks button .box {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border: 2px solid #b0bec5;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 18px;
+    text-align: center;
+    color: #fff;
+  }
+  ul.checks button[aria-pressed="true"] { border-color: #1b5e20; background: #f1f8e9; }
+  ul.checks button[aria-pressed="true"] .box { background: #2e7d32; border-color: #2e7d32; }
+  ul.checks button[aria-pressed="true"] .box::after { content: "✓"; }
+  .sources { font-size: 14px; line-height: 1.8; padding-left: 18px; margin: 0 0 14px; }
+  .sources li { margin-bottom: 8px; }
+  .sources a { color: var(--navy-soft); text-decoration: underline; word-break: break-all; }
+  footer.foot {
+    margin: 26px 18px 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  @media (max-width: 360px) {
+    .hero h1 { font-size: 21px; }
+    .panel, .tabbar { padding-left: 14px; padding-right: 14px; }
+    table { font-size: 14px; }
+  }
+  @media print {
+    .tabbar { display: none; }
+    .panel[hidden] { display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <span class="kicker">노후 나침반 · 6탭 요약</span>
+    <h1>겨울철 혈압·혈관 지키는 식탁<br>6개 탭으로 한눈에</h1>
+    <p>확인일 2026년 12월 17일 · 소금 5g, 제철 음식 5가지, 약 주의사항을 쉽게 정리했습니다.</p>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="겨울철 혈압·혈관 식탁 요약">
+    <button class="tab" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" type="button">① 한눈에 요약</button>
+    <button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" type="button">② 소금 5g</button>
+    <button class="tab" id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" type="button">③ 제철 음식 5</button>
+    <button class="tab" id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" type="button">④ 약·질환 주의</button>
+    <button class="tab" id="tab-5" role="tab" aria-selected="false" aria-controls="panel-5" type="button">⑤ 응급 신호</button>
+    <button class="tab" id="tab-6" role="tab" aria-selected="false" aria-controls="panel-6" type="button">⑥ 체크·출처</button>
+  </nav>
+
+  <main>
+
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+      <h2>30초 핵심 요약</h2>
+
+      <div class="card">
+        <span class="label ok">음식</span>
+        <span class="big">하루 소금 5g(나트륨 2,000mg) 이하</span>
+        <p class="sub">국물은 절반 이하, 김치는 하루 50g 이내. 간장·된장·고추장은 절반으로.</p>
+      </div>
+
+      <div class="card">
+        <span class="label ok">제철 음식 5가지</span>
+        <span class="big">시금치 · 고등어(방어) · 고구마 · 딸기 · 귤</span>
+        <p class="sub">시금치는 데쳐서, 고구마는 밥 대신 반 개, 딸기는 7알이 1교환단위입니다.</p>
+      </div>
+
+      <div class="card">
+        <span class="label wait">약 주의</span>
+        <span class="big">…프릴 · …사르탄 · 칼륨보존성 이뇨제 · 만성콩팥병</span>
+        <p class="sub">염화칼륨이 든 저나트륨 소금을 쓰면 고칼륨혈증 위험이 커집니다. 의사·약사와 상의하세요.</p>
+      </div>
+
+      <div class="card">
+        <span class="label ok">가정혈압</span>
+        <span class="big">아침: 기상 후 1시간 이내 · 소변 후 · 약 먹기 전</span>
+        <p class="sub">1~2분 간격 2~3회 재서 평균. 주 5일 이상, 진료 전 5~7일 기록.</p>
+      </div>
+
+      <p class="warn">갑자기 가슴 통증·한쪽 마비·어눌한 말투가 생기면 지체 없이 119입니다.</p>
+    </section>
+
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <h2>하루 소금 5g · 가정혈압 재는 법</h2>
+
+      <h3>바뀐 기준</h3>
+      <p>대한고혈압학회 <b>2026 고혈압진료지침</b>은 하루 소금을 <span class="num">5g 이하</span>(나트륨 2,000mg)로 권고합니다. 기존 6g에서 낮아졌습니다.</p>
+      <p>2023년 우리나라는 하루 평균 나트륨 <span class="num">3,136mg</span>을 먹었습니다. 권고량의 <span class="num">1.6배</span>입니다.</p>
+      <p>소금을 하루 3g만 줄여도 고혈압 환자의 수축기 혈압이 <span class="highlight">4~6mmHg 내려갑니다.</span></p>
+
+      <h3>식탁에서 줄이는 6가지</h3>
+      <table>
+        <tbody>
+          <tr><th style="width:26%">국물</th><td>건더기 위주로, 국물은 절반 이하만</td></tr>
+          <tr><th>김치</th><td>하루 50g(한 접시) 이내</td></tr>
+          <tr><th>장류</th><td>간장·된장·고추장을 기존의 절반으로</td></tr>
+          <tr><th>식탁</th><td>소금통·간장 치우기</td></tr>
+          <tr><th>장보기</th><td>영양성분표의 나트륨 확인</td></tr>
+          <tr><th>외식</th><td>"간 연하게" 또는 "소스 따로"</td></tr>
+        </tbody>
+      </table>
+      <p class="note">소금 1g은 간장 1작은술, 고추장·된장 1/2큰술, 케첩 2큰술과 비슷합니다.</p>
+
+      <h3>가정혈압 측정법</h3>
+      <table>
+        <tbody>
+          <tr><th style="width:26%">아침</th><td>기상 후 1시간 이내, 소변 본 뒤, 아침 식사 전, 고혈압약 복용 전</td></tr>
+          <tr><th>저녁</th><td>잠자리에 들기 전</td></tr>
+          <tr><th>자세</th><td>등받이 의자에 기대어 1~2분 안정, 팔은 심장 높이</td></tr>
+          <tr><th>횟수</th><td>1~2분 간격으로 2~3회 재서 평균</td></tr>
+          <tr><th>기간</th><td>주 5일 이상, 진료 전 5~7일 기록</td></tr>
+        </tbody>
+      </table>
+      <p>가정혈압이 <span class="num">135/85mmHg 이상</span>이면 고혈압을 의심합니다.</p>
+      <p>목표혈압은 일반·노인 고혈압 <b>140/90mmHg 미만</b>, 당뇨·콩팥병·뇌졸중·심장병 동반 시 <b>130/80mmHg 미만</b>입니다.</p>
+    </section>
+
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <h2>겨울 제철 혈관·혈압 음식 5가지</h2>
+
+      <table>
+        <tbody>
+          <tr><th style="width:22%">시금치</th><td>끓는 물에 데쳐 나물·무침. 옥살산 <span class="num">51%↓</span>. 참깨·두부와 함께.</td></tr>
+          <tr><th>고등어·방어</th><td>등푸른생선 구이·찜. 짠 양념과 젓갈은 적게.</td></tr>
+          <tr><th>고구마</th><td>삶거나 쪄서. 반 개(70g)면 <span class="num">밥 1/3공기</span>.</td></tr>
+          <tr><th>딸기</th><td><span class="num">7알(150g)</span>이 1교환단위. 하루 1~2번.</td></tr>
+          <tr><th>귤</th><td>생과일로 1교환단위만큼. 주스보다 통째로.</td></tr>
+        </tbody>
+      </table>
+
+      <p>과일은 한 번에 <b>1교환단위</b>만, 하루 1~2번이 알맞습니다.</p>
+      <p>채소·과일을 하루 <span class="highlight">4~5접시</span> 먹으면 칼륨 <b>1.5~3g</b>을 채울 수 있습니다.</p>
+      <p class="warn">당뇨·콩팥병·신장결석이 있으면 양과 조리법을 담당 의사와 상의하세요.</p>
+    </section>
+
+    <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <h2>시니어 약·질환별 꼭 피해야 할 함정</h2>
+
+      <h3>① 혈압약·만성콩팥병 — 칼륨 소금 주의</h3>
+      <p>이름이 <b>'…프릴'</b>(ACE 억제제)이나 <b>'…사르탄'</b>(ARB)인 혈압약, 스피로놀락톤 같은 칼륨보존성 이뇨제는 칼륨을 몸에 남깁니다.</p>
+      <p>여기에 <span class="num">염화칼륨</span>이 든 저나트륨 소금까지 쓰면 고칼륨혈증 위험이 커집니다. 심하면 부정맥·심정지로 이어질 수 있습니다.</p>
+      <p class="warn">저나트륨 소금을 사기 전 원재료명 '염화칼륨'을 꼭 확인하세요. 혈압약을 먹는다고 모두 금지는 아니며, 약 종류와 검사 결과로 결정합니다.</p>
+
+      <h3>② 당뇨병 — 고구마·과일도 '양'이 중요</h3>
+      <p>고구마 70g(중간 크기 반 개)은 밥 1/3공기와 같은 탄수화물입니다. 당지수가 낮아도 많이 먹으면 혈당은 올라갑니다.</p>
+      <p>고구마는 간식이 아니라 밥을 대신하는 식사로 드세요. 과일은 딸기 7알(150g)처럼 1교환단위만, 하루 1~2번.</p>
+
+      <h3>③ 신장결석 — 시금치는 데쳐서</h3>
+      <p>신장결석의 <span class="num">80%</span>는 수산칼슘 결석입니다. 시금치·고구마·아몬드·참깨에는 옥살산이 많습니다.</p>
+      <p>시금치는 끓는 물에 데치면 옥살산이 <span class="num">51%</span> 줄어듭니다. 두부·참깨 같은 칼슘 식품과 함께 먹고, 물은 하루 2~3L 마셔 소변 2L를 유지하세요.</p>
+    </section>
+
+    <section class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+      <h2>추운 날 운동과 응급 신호</h2>
+
+      <h3>아침 운동, 이렇게 바꾸세요</h3>
+      <p>고혈압·심뇌혈관질환자는 눈 치우기 같은 무리한 일을 피하세요.</p>
+      <p>실내 온도는 18~20℃로 유지하고 가벼운 실내운동부터 시작하세요.</p>
+      <p>밖에서 운동할 땐 충분히 몸을 풀고 장갑·모자·목도리로 따뜻하게 입으세요. 갑자기 추위에 노출되지 않게 하세요.</p>
+
+      <h3>이 증상이면 즉시 119</h3>
+      <table>
+        <tbody>
+          <tr><th style="width:24%">심근경색</th><td>갑자기 가슴 통증·압박감 · 턱·목·등 통증 · 갑자기 숨이 참 · 팔·어깨 통증</td></tr>
+          <tr><th>뇌졸중</th><td>갑자기 한쪽 얼굴·팔·다리 힘 빠짐 · 말이 어눌해지거나 남의 말을 이해 못함 · 한쪽 눈이 안 보임 · 어지럽고 중심을 못 잡음 · 심한 두통</td></tr>
+        </tbody>
+      </table>
+      <p class="warn">증상이 좋아져도 바로 병원으로! 직접 운전은 위험합니다. 가족을 기다리지 말고 지체 없이 119에 연락하세요.</p>
+      <p class="note">2025년 지역사회건강조사에서 심근경색 조기증상을 아는 성인은 51.5%뿐이었습니다.</p>
+    </section>
+
+    <section class="panel" id="panel-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+      <h2>오늘 바로 할 일 체크리스트</h2>
+
+      <ul class="checks">
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>식탁 위 소금통·간장 치우기</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>국물은 절반 이하, 건더기 위주로</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>김치는 하루 50g 이내</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>내일 아침 가정혈압 재기 (기상 후 1시간 이내·소변 후·약 먹기 전)</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="box"></span><span>처방전·약봉투와 소금 원재료를 약사에게 보여주기</span></button></li>
+      </ul>
+
+      <h2 style="margin-top:24px;">공식 출처 (2026-12-17 확인)</h2>
+      <ol class="sources">
+        <li>질병관리청 국가건강정보포털, 「고혈압 환자의 식사요법」(2026-12-11 업데이트) — <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855" target="_blank" rel="noopener noreferrer">국가건강정보포털</a></li>
+        <li>질병관리청 국가건강정보포털, 「당뇨환자의 식사요법」(2026-12-11 업데이트) — <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6982" target="_blank" rel="noopener noreferrer">국가건강정보포털</a></li>
+        <li>질병관리청 국가건강정보포털, 「신장결석」(2026-09-28 업데이트) — <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6861" target="_blank" rel="noopener noreferrer">국가건강정보포털</a></li>
+        <li>질병관리청 국가건강정보포털, 「이달의 건강정보: 심뇌혈관질환, 여름과 겨울에는 더 조심하세요!」 — <a href="https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=74" target="_blank" rel="noopener noreferrer">국가건강정보포털</a></li>
+        <li>질병관리청 보도자료, 「2025 만성질환 현황과 이슈 발간」(2025-12-29) — <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737189" target="_blank" rel="noopener noreferrer">정책브리핑</a></li>
+        <li>질병관리청 보도자료, 「갑작스러운 마비·언어장애·가슴통증… 뇌졸중·심근경색 조기 대응 중요」(2026-02-10) — <a href="https://www.kdca.go.kr/kdca/2847/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQxJTJGMzEwMDYxJTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener noreferrer">질병관리청</a></li>
+        <li>질병관리청, 「겨울철, 한랭질환을 조심하세요!」(2026-12-02) — <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148976962" target="_blank" rel="noopener noreferrer">정책브리핑</a></li>
+        <li>질병관리청, 「한파 대비 건강수칙」(2026-01-23) — <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148958485" target="_blank" rel="noopener noreferrer">정책브리핑</a></li>
+        <li>대한고혈압학회, 「2026년 제6판 고혈압 진료지침(수정본)」(2026-05-22) — <a href="https://koreanhypertension.org/reference/guide?idno=10446&mode=read" target="_blank" rel="noopener noreferrer">학회 자료실</a></li>
+        <li>질병관리청 고혈압 환자용 리플릿(가정혈압 측정법) · 서울대학교병원 「가정혈압 측정」 — <a href="https://www.snuh.org/health/nMedInfo/nView.do?medid=BB000321" target="_blank" rel="noopener noreferrer">서울대병원</a></li>
+        <li>식품의약품안전처, 저나트륨 소금(염화칼륨) 주의문구 안내 — <a href="https://www.dietitian.or.kr/paper_board_view_contents.do?bbs_idx=42874" target="_blank" rel="noopener noreferrer">대한영양사협회</a></li>
+        <li>농식품정보누리, 「시금치를 먹으면 몸에 돌이 생긴다?」 — <a href="https://www.foodnuri.go.kr/portal/bbs/B0000284/view.do?deleteCd=0&menuNo=300089&nttId=234058&pageIndex=2" target="_blank" rel="noopener noreferrer">농식품정보누리</a></li>
+        <li>대한당뇨병학회, 식품교환표·자주 묻는 질문 — <a href="https://www.diabetes.or.kr/general/dietary/dietary_03.php" target="_blank" rel="noopener noreferrer">식품교환표</a></li>
+      </ol>
+
+      <p class="note">이 페이지는 2026년 12월 17일 기준으로 확인한 내용을 정리한 참고용입니다. 약 조정과 진단은 담당 의사·약사와 상의하세요.</p>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    노후 나침반 · 겨울철 혈압·혈관 식탁 6탭 요약<br>
+    확인일 2026년 12월 17일 · 일반 정보이며 개인별 상황에 따라 달라질 수 있습니다.
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activate(index, focusTab) {
+      tabs.forEach(function (tab, i) {
+        var selected = i === index;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+        panels[i].hidden = !selected;
+      });
+      if (focusTab) {
+        tabs[index].focus();
+      }
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.setAttribute('tabindex', i === 0 ? '0' : '-1');
+      tab.addEventListener('click', function () {
+        activate(i, false);
+      });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight') { next = (i + 1) % tabs.length; }
+        if (event.key === 'ArrowLeft') { next = (i - 1 + tabs.length) % tabs.length; }
+        if (event.key === 'Home') { next = 0; }
+        if (event.key === 'End') { next = tabs.length - 1; }
+        if (next !== null) {
+          event.preventDefault();
+          activate(next, true);
+        }
+      });
+    });
+
+    document.querySelectorAll('ul.checks button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var pressed = button.getAttribute('aria-pressed') === 'true';
+        button.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
