@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>겨울철 혈압·혈당 낮추는 5070 식단 핵심 요약 | 노후 나침반</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f7fb;
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    color: #1f2937;
+    line-height: 1.7;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0F2942 0%, #1d4e89 100%);
+    color: #fff;
+    padding: 28px 18px 24px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(250, 204, 21, 0.2);
+    border: 1px solid #facc15;
+    color: #fde68a;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.38;
+    word-break: keep-all;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 15px;
+    color: #dbeafe;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 14px 48px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 600px) {
+    .tabs { grid-template-columns: repeat(6, 1fr); }
+  }
+  .tab-btn {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    color: #0F2942;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: #0F2942;
+    color: #fff;
+    border-color: #0F2942;
+  }
+  .panel {
+    display: none;
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px 18px;
+    box-shadow: 0 4px 16px rgba(15,41,66,0.06);
+  }
+  .panel.active { display: block; }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    color: #0F2942;
+    border-left: 5px solid #1d4e89;
+    padding-left: 10px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .kpi .num {
+    font-size: 22px;
+    font-weight: 800;
+    color: #c62828;
+  }
+  .kpi .num.blue { color: #1d4ed8; }
+  .kpi .lbl { font-size: 13px; color: #475569; margin-top: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin: 12px 0;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 10px 8px;
+    text-align: left;
+  }
+  th { background: #0F2942; color: #fff; text-align: center; }
+  .warn-box {
+    background: #fff7ed;
+    border-left: 5px solid #e65100;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+  .tip-box {
+    background: #eff6ff;
+    border-left: 5px solid #1d4ed8;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+  .calc-row {
+    margin-bottom: 14px;
+  }
+  .calc-row label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .calc-row select, .calc-row input {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  .calc-btn {
+    width: 100%;
+    padding: 13px;
+    background: #1d4ed8;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .calc-result {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    font-size: 16px;
+    display: none;
+  }
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .chk-item input { transform: scale(1.3); margin-top: 4px; }
+  .progress-wrap {
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+    margin: 10px 0 14px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #03C75A;
+    transition: width 0.2s;
+  }
+  .footer-cta {
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .cta-home { background: #0F2942; color: #fff; }
+  .cta-buddy { background: #03C75A; color: #fff; }
+  .source-note {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 18px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">노후 나침반 · 2026년 12월 질병관리청 기준</div>
+  <h1>겨울철 혈압·혈당 낮추는 5070 식단</h1>
+  <p>국물·김치·겨울 간식 전·후 비교와 복약 주의사항 한눈에 보기</p>
+</div>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('t1', this)">핵심요약</button>
+    <button class="tab-btn" onclick="openTab('t2', this)">비교분석</button>
+    <button class="tab-btn" onclick="openTab('t3', this)">실전전략</button>
+    <button class="tab-btn" onclick="openTab('t4', this)">간단 계산기</button>
+    <button class="tab-btn" onclick="openTab('t5', this)">주의사항</button>
+    <button class="tab-btn" onclick="openTab('t6', this)">실전체크</button>
+  </div>
+
+  <!-- 탭 1: 핵심요약 -->
+  <div class="panel active" id="t1">
+    <h2>한눈에 보는 4가지 핵심 기준</h2>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="num">5g 이하</div>
+        <div class="lbl">하루 권장 소금 (나트륨 2,000mg)</div>
+      </div>
+      <div class="kpi">
+        <div class="num">50g 이내</div>
+        <div class="lbl">하루 권장 김치 섭취량</div>
+      </div>
+      <div class="kpi">
+        <div class="num blue">절반 이하</div>
+        <div class="lbl">국·찌개 국물 섭취 목표</div>
+      </div>
+      <div class="kpi">
+        <div class="num blue">채→단→탄</div>
+        <div class="lbl">혈당 안정 식사 순서</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>핵심 결론:</strong> 겨울 식단은 반찬을 다 바꿀 필요 없이 <b>① 국물 절반 남기기 ② 겨울 간식 낮에 덜어 먹기 ③ 채소→단백질→밥 순서</b>만 지켜도 혈압·혈당 부담을 크게 낮출 수 있습니다.
+    </div>
+  </div>
+
+  <!-- 탭 2: 비교분석 -->
+  <div class="panel" id="t2">
+    <h2>국물·간식 전·후 비교표</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>바꾸기 전 (위험)</th>
+          <th>바꾼 후 (권장)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>국·찌개</strong></td>
+          <td>국물까지 끝까지 마심</td>
+          <td>건더기 위주, 국물 절반 이하</td>
+        </tr>
+        <tr>
+          <td><strong>김치·젓갈</strong></td>
+          <td>매끼 넉넉히+장아찌</td>
+          <td>김치 하루 50g 이내</td>
+        </tr>
+        <tr>
+          <td><strong>고구마</strong></td>
+          <td>밤에 군고구마 1개</td>
+          <td>낮에 찐고구마 반~작은 1개</td>
+        </tr>
+        <tr>
+          <td><strong>귤·과일</strong></td>
+          <td>식후 연속 3~4개</td>
+          <td>접시에 1~2개 덜어 먹기</td>
+        </tr>
+        <tr>
+          <td><strong>겨울 음료</strong></td>
+          <td>믹스커피·유자차</td>
+          <td>따뜻한 물·보리차·무가당 차</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 탭 3: 실전전략 -->
+  <div class="panel" id="t3">
+    <h2>5070 세대 오늘부터 실천 전략 3단계</h2>
+    <div class="tip-box">
+      <strong>1단계. 식사 순서 바꾸기 (채소 → 단백질 → 밥)</strong><br>
+      나물·채소를 먼저 먹어 장 속에 그물망을 만들고, 두부·생선·달걀 같은 단백질을 먹은 뒤 잡곡밥을 마지막에 드세요.
+    </div>
+    <div class="tip-box">
+      <strong>2단계. 양념 절반·식탁 소금통 치우기</strong><br>
+      간장·된장·고추장을 평소보다 절반만 쓰고, 국그릇을 작은 것으로 바꾸면 무리 없이 싱겁게 먹을 수 있습니다.
+    </div>
+    <div class="tip-box">
+      <strong>3단계. 식후 실내 걷기 10~15분</strong><br>
+      겨울철 추운 밖이 부담스럽다면 식사 후 거실이나 복도에서 10~15분 가볍게 걸어 혈당이 부드럽게 내려가게 도와주세요.
+    </div>
+  </div>
+
+  <!-- 탭 4: 간단 계산기 -->
+  <div class="panel" id="t4">
+    <h2>내 겨울 밥상 위험도 간단 점검</h2>
+    <div class="calc-row">
+      <label for="soup">하루 국·찌개 국물 마시는 정도</label>
+      <select id="soup">
+        <option value="0">건더기 위주로 먹고 국물은 거의 남김</option>
+        <option value="1">국물을 절반 정도 마심</option>
+        <option value="2">하루 1~2그릇 국물까지 다 마심</option>
+      </select>
+    </div>
+    <div class="calc-row">
+      <label for="kimchi">하루 김치·젓갈 섭취량</label>
+      <select id="kimchi">
+        <option value="0">소량만 곁들임 (하루 50g 이내 느낌)</option>
+        <option value="1">매끼 한 접시 가까이 먹음</option>
+        <option value="2">김치·장아찌·젓갈을 매끼 넉넉히 먹음</option>
+      </select>
+    </div>
+    <div class="calc-row">
+      <label for="snack">저녁·밤 겨울 간식 (귤·고구마)</label>
+      <select id="snack">
+        <option value="0">낮에 1~2개만 덜어 먹고 밤엔 물·차</option>
+        <option value="1">저녁 식후 귤 2개 또는 찐고구마</option>
+        <option value="2">밤에 군고구마·귤 3개 이상 자주 먹음</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calcRisk()">내 식단 점검 결과 보기</button>
+    <div class="calc-result" id="calcResult"></div>
+  </div>
+
+  <!-- 탭 5: 주의사항 -->
+  <div class="panel" id="t5">
+    <h2>약·질환별 피해야 할 음식 조합</h2>
+    <div class="warn-box">
+      <strong>① 혈압약(칼슘채널차단제 등)·고지혈증약 복용 중</strong><br>
+      자몽·자몽주스·자몽청은 약 분해를 막아 체내 약 농도가 높아질 수 있습니다. 시간 간격을 띄워도 피하는 것이 안전합니다.
+    </div>
+    <div class="warn-box">
+      <strong>② 칼륨 배출 억제 혈압약·콩팥병 있는 분</strong><br>
+      바나나·시금치·매실 등 고칼륨 음식이나 농축 건강즙을 한 번에 많이 드시지 말고 담당 의사와 먼저 상의하세요.
+    </div>
+    <div class="warn-box">
+      <strong>③ 당뇨약·인슐린 복용 중</strong><br>
+      과일·고구마 양을 임의로 늘리거나 저녁을 갑자기 거르면 혈당 출렁임 위험이 커집니다. 약은 항상 미지근한 물과 드세요.
+    </div>
+  </div>
+
+  <!-- 탭 6: 실전체크 -->
+  <div class="panel" id="t6">
+    <h2>오늘의 5가지 식단 실천 체크</h2>
+    <div id="progText" style="font-weight:700; color:#0F2942;">완료: 0 / 5 (0%)</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progBar"></div></div>
+    <label class="chk-item"><input type="checkbox" class="chk" onchange="updateProg()"> 국·찌개는 건더기 위주로 먹고 국물은 절반 이하만 마셨다.</label>
+    <label class="chk-item"><input type="checkbox" class="chk" onchange="updateProg()"> 식탁 위 소금통·간장 추가를 하지 않았다.</label>
+    <label class="chk-item"><input type="checkbox" class="chk" onchange="updateProg()"> 채소(나물) → 단백질(두부·생선·달걀) → 밥 순서로 먹었다.</label>
+    <label class="chk-item"><input type="checkbox" class="chk" onchange="updateProg()"> 귤·고구마는 접시에 덜어 낮 시간에 적정량만 먹었다.</label>
+    <label class="chk-item"><input type="checkbox" class="chk" onchange="updateProg()"> 복용 중인 약은 자몽주스 대신 미지근한 물과 먹었다.</label>
+  </div>
+
+  <div class="footer-cta">
+    <a class="cta-btn cta-home" href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">노후 나침반 블로그 보기</a>
+    <a class="cta-btn cta-buddy" href="https://blog.naver.com/BuddyAddForm.naver?blogId=nohu_nachimban" target="_blank" rel="noopener noreferrer">이웃 추가하기</a>
+  </div>
+
+  <div class="source-note">
+    출처: 질병관리청 국가건강정보포털(2026.12.11), 대한고혈압학회 2026 고혈압진료지침, 국민건강보험공단, 식약처 · 확인일: 2026-12-19<br>
+    ※ 일반 건강 정보이며 개인 질환·복약 상담은 담당 의사·약사와 상의하세요.
+  </div>
+</div>
+
+<script>
+  function openTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function calcRisk() {
+    const score = Number(document.getElementById('soup').value)
+                + Number(document.getElementById('kimchi').value)
+                + Number(document.getElementById('snack').value);
+    const box = document.getElementById('calcResult');
+    box.style.display = 'block';
+    if (score <= 1) {
+      box.style.borderColor = '#16a34a';
+      box.style.background = '#f0fdf4';
+      box.innerHTML = '<strong>양호 (위험 점수 ' + score + '/6)</strong><br>아주 잘 관리하고 계십니다! 지금처럼 건더기 위주 식사와 낮 시간 간식 조절을 유지해 보세요.';
+    } else if (score <= 3) {
+      box.style.borderColor = '#d97706';
+      box.style.background = '#fffbeb';
+      box.innerHTML = '<strong>주의 (위험 점수 ' + score + '/6)</strong><br>겨울철 혈압·혈당이 살짝 오르기 쉬운 패턴입니다. 국물 남기기와 식사 순서(채→단→탄) 중 1가지부터 먼저 바꿔 보세요.';
+    } else {
+      box.style.borderColor = '#dc2626';
+      box.style.background = '#fef2f2';
+      box.innerHTML = '<strong>개선 필요 (위험 점수 ' + score + '/6)</strong><br>나트륨과 당 부담이 큰 편입니다. 오늘부터 작은 국그릇 쓰기, 김치 50g 이내, 밤 간식 줄이기를 시작해 보세요.';
+    }
+  }
+
+  function updateProg() {
+    const chks = document.querySelectorAll('.chk');
+    let done = 0;
+    chks.forEach(c => { if (c.checked) done++; });
+    const pct = Math.round((done / chks.length) * 100);
+    document.getElementById('progText').textContent = '완료: ' + done + ' / ' + chks.length + ' (' + pct + '%)';
+    document.getElementById('progBar').style.width = pct + '%';
+  }
+</script>
+</body>
+</html>
