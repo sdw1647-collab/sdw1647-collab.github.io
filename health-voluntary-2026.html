@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>건강보험 임의계속가입 6탭 요약</title><style>body{font-family:sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#f4f7fa}
+header{background:#0f2942;color:#fff;padding:26px;border-radius:16px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font-size:17px;padding:12px 16px;border-radius:999px;border:2px solid #0f2942;background:#fff;cursor:pointer}
+.panel{background:#fff;padding:24px;border-radius:16px}input{font-size:18px;padding:8px;margin:6px}label{display:block;margin:10px 0}</style></head>
+<body><header><h1>건강보험 임의계속가입</h1><p>36개월 · 2개월 기한 — 2026년 기준 (2026-12-23 확인)</p></header>
+<nav><button onclick="show(0)">핵심요약</button><button onclick="show(1)">비교분석</button><button onclick="show(2)">실전전략</button><button onclick="show(3)">간단 계산기</button><button onclick="show(4)">주의사항</button><button onclick="show(5)">실천체크</button></nav><section class="panel" id="p0" style="display:block"><h2>핵심요약</h2><div style="font-size:19px;line-height:1.75">퇴직 전 18개월 중 통산 1년 이상이면, 첫 지역보험료 납부기한에서 2개월이 지나기 전에 신청해 최장 36개월 직장가입 자격을 이어갈 수 있습니다.</div></section><section class="panel" id="p1" style="display:none"><h2>비교분석</h2><div style="font-size:19px;line-height:1.75">지역가입자: 소득·재산 반영. 임의계속가입: 최근 12개월 평균 보수월액 기준, 전액 본인 부담. 어느 쪽이 적은지 비교가 먼저입니다.</div></section><section class="panel" id="p2" style="display:none"><h2>실전전략</h2><div style="font-size:19px;line-height:1.75">첫 고지서 납부기한을 달력에 적고, 공단(1577-1000)에서 예상 보험료를 확인한 뒤, 지역보험료와 나란히 놓고 결정하세요.</div></section><section class="panel" id="p3" style="display:none"><h2>간단 계산기</h2><div style="font-size:19px;line-height:1.75"><label>첫 지역보험료 납부기한 <input type="date" id="due"></label>
+        <label>지역보험료(원) <input type="number" id="a"></label>
+        <label>임의계속 예상보험료(원) <input type="number" id="b"></label>
+        <button onclick="calc()">계산하기</button><p id="out"></p>
+        <script>function calc(){var d=new Date(document.getElementById('due').value);if(isNaN(d)){document.getElementById('out').textContent='납부기한을 먼저 골라 주세요.';return;}
+        var m=new Date(d);m.setMonth(m.getMonth()+2);
+        var a=+document.getElementById('a').value,b=+document.getElementById('b').value;
+        var s='신청 마감(납부기한에서 2개월이 지나기 전): '+m.toLocaleDateString('ko-KR')+' 이전까지 신청하세요.';
+        if(a&&b)s+=' 월 차이: '+Math.abs(a-b).toLocaleString()+'원 '+(b<a?'임의계속이 적습니다.':'지역보험료가 적거나 같습니다.');
+        document.getElementById('out').textContent=s;}</script></div></section><section class="panel" id="p4" style="display:none"><h2>주의사항</h2><div style="font-size:19px;line-height:1.75">신청 뒤 첫 보험료를 납부기한부터 2개월 안에 내지 않으면 자격이 취소됩니다. 개인사업장 대표자 기간은 빠질 수 있습니다.</div></section><section class="panel" id="p5" style="display:none"><h2>실천체크</h2><div style="font-size:19px;line-height:1.75">□ 18개월 중 통산 1년 확인 □ 첫 고지 납부기한 기록 □ 예상 보험료 비교 □ 기한 전 신청 □ 첫 보험료 납부</div></section>
+<p><a href="https://blog.naver.com/nohu_nachimban">노후 나침반 블로그 보기</a> · <a href="https://blog.naver.com/BuddyAddForm">이웃 추가하기</a></p>
+<p>출처: 국민건강보험공단 임의계속가입자 가입안내, 국민건강보험법 제110조 (2026-12-23 확인)</p>
+<script>function show(i){document.querySelectorAll('.panel').forEach((e,j)=>e.style.display=j==i?'block':'none');}</script>
+</body></html>
