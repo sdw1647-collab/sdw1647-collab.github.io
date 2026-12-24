@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전세보증금 반환 지연 대응 순서 | 노후 나침반</title>
+<style>
+*{box-sizing:border-box}body{font-family:"Malgun Gothic",sans-serif;margin:0;background:#faf7f0;color:#1a1a1a;font-size:19px;line-height:1.7}
+header{background:#0f2942;color:#fff;padding:34px 20px}header h1{font-size:30px;margin:0 0 8px;line-height:1.4}
+main{max-width:860px;margin:0 auto;padding:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+nav button{font-size:18px;font-weight:bold;padding:12px 16px;border:2px solid #0f2942;background:#fff;color:#0f2942;border-radius:999px;cursor:pointer}
+nav button.on{background:#0f2942;color:#fff}
+section{display:none;background:#fff;border:1px solid #e3ddd0;border-radius:16px;padding:26px}
+section.on{display:block}h2{color:#0f2942;font-size:26px;margin:0 0 16px}
+.r{color:#c62828;font-weight:bold}.o{color:#e65100;font-weight:bold}
+.concl{background:#fff9c4;color:#0f2942;font-weight:bold;padding:14px 16px;border-radius:10px}
+.warn{background:#e65100;color:#fff;font-weight:bold;padding:14px 16px;border-radius:10px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:12px;text-align:left}
+th{background:#0f2942;color:#fff}
+.step{display:flex;gap:14px;margin:16px 0}.num{flex:0 0 52px;height:52px;border-radius:50%;background:#c62828;color:#fff;font-size:26px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+input[type=date]{font-size:20px;padding:10px;width:100%;margin:6px 0 16px}
+.calc{font-size:20px;font-weight:bold;padding:14px 22px;background:#c62828;color:#fff;border:0;border-radius:10px;cursor:pointer}
+#result{background:#fff9c4;border-radius:10px;padding:16px;margin-top:18px;font-weight:bold;color:#0f2942}
+label.chk{display:block;padding:12px;border:1px solid #e3ddd0;border-radius:10px;margin:10px 0;cursor:pointer}
+label.chk input{width:24px;height:24px;vertical-align:-4px;margin-right:10px}
+footer{max-width:860px;margin:0 auto;padding:0 20px 36px;color:#555;font-size:16px}
+</style></head><body>
+<header><h1>“다음 세입자 구하면 보증금 줄게”<br>전세 만료 대응 순서</h1>
+<div>노후 나침반 · 5070 특별편 · 2026-12-24 확인</div></header>
+<main>
+<nav>
+<button class="on" onclick="show(0,this)">핵심요약</button>
+<button onclick="show(1,this)">순서 타임라인</button>
+<button onclick="show(2,this)">비교분석</button>
+<button onclick="show(3,this)">날짜 계산기</button>
+<button onclick="show(4,this)">주의사항</button>
+<button onclick="show(5,this)">실천체크</button>
+</nav>
+
+<section class="on"><h2>핵심요약</h2>
+<p>만료 <span class="r">2개월 전</span>까지 갱신거절 통지가 없으면 묵시적 갱신이 될 수 있습니다.</p>
+<p>묵시적 갱신 뒤 해지 효력은 통지를 받은 날부터 <span class="r">3개월</span> 뒤에 생깁니다.</p>
+<p>반환 약속은 문자·내용증명으로 기록을 남기세요.</p>
+<p class="concl">임대차가 끝났는데 보증금을 못 받으면 임차권등기명령을 신청하고, 등기 완료 후 이사하세요.</p>
+</section>
+
+<section><h2>순서 타임라인</h2>
+<div class="step"><div class="num">1</div><div><b>만료 2개월 전</b><br>갱신거절 통지가 있었는지 확인</div></div>
+<div class="step"><div class="num">2</div><div><b>해지 통지</b><br>묵시적 갱신 뒤라면 효력은 통지 후 <span class="r">3개월</span></div></div>
+<div class="step"><div class="num">3</div><div><b>기록 남기기</b><br>반환 예정일을 문자로 확인, 필요하면 내용증명</div></div>
+<div class="step"><div class="num">4</div><div><b>임차권등기명령</b><br>임차주택 소재지 관할 법원에 신청</div></div>
+<div class="step"><div class="num">5</div><div><b>등기 완료 후 이사</b><br>대항력·우선변제권을 유지하며 이사</div></div>
+</section>
+
+<section><h2>비교분석</h2>
+<table><tr><th>구분</th><th>그냥 먼저 이사</th><th>등기 완료 후 이사</th></tr>
+<tr><td>근거</td><td>집주인 말만 믿음</td><td>법원이 인정한 등기</td></tr>
+<tr><td>기록</td><td>약할 수 있음</td><td>등기부에 남음</td></tr>
+<tr><td>권리</td><td class="o">대항력·우선변제권 유지가 어려울 수 있음</td><td><b>대항력·우선변제권 유지</b></td></tr>
+<tr><td>비용</td><td>—</td><td>등기 비용은 임대인에게 청구 가능</td></tr></table>
+</section>
+
+<section><h2>날짜 계산기</h2>
+<label>계약 만료일<input type="date" id="end"></label>
+<label>해지 통지를 임대인이 받은 날 (묵시적 갱신인 경우)<input type="date" id="notice"></label>
+<button class="calc" onclick="calc()">계산하기</button>
+<div id="result">날짜를 넣고 계산하기를 누르세요.</div>
+<p>계산은 달력 기준 참고용입니다. 실제 기한은 계약서와 통지 기록으로 다시 확인하세요.</p>
+</section>
+
+<section><h2>주의사항</h2>
+<p class="warn">주의: 보증금을 못 받은 상태에서 등기 전에 먼저 이사하면 권리를 지키기 어려울 수 있습니다.</p>
+<p>전화 약속만으로는 기록이 약합니다. 날짜를 정해 문자로 남기세요.</p>
+<p>내용증명은 돈을 바로 받아 주는 제도가 아니라, 요구한 내용을 기록으로 남기는 방법입니다.</p>
+<p>이 페이지는 일반 정보 정리이며 개별 계약에 대한 법률 자문이 아닙니다. 금액이 크거나 일정이 촉박하면 법률 상담을 먼저 받으세요.</p>
+</section>
+
+<section><h2>실천체크</h2>
+<label class="chk"><input type="checkbox">계약서 만료일 확인</label>
+<label class="chk"><input type="checkbox">만료 2개월 전 통지 여부 확인</label>
+<label class="chk"><input type="checkbox">해지 통지 보낸 날·받은 날 기록</label>
+<label class="chk"><input type="checkbox">반환 예정일 문자로 확인</label>
+<label class="chk"><input type="checkbox">필요하면 내용증명 보내기</label>
+<label class="chk"><input type="checkbox">임차권등기명령 신청</label>
+<label class="chk"><input type="checkbox">등기 완료 확인 후 이사</label>
+<p id="prog" class="concl">0 / 7 완료</p>
+</section>
+</main>
+<footer>출처 (2026-12-24 확인): 법제처 국가법령정보센터, 주택임대차보호법 제6조·제6조의2·제3조의3<br>
+노후 나침반 공식 홈페이지: <a href="https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/">https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/</a></footer>
+<script>
+function show(i,btn){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i===j));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function addM(d,m){const x=new Date(d.getFullYear(),d.getMonth()+m,1);
+const last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();
+x.setDate(Math.min(d.getDate(),last));return x;}
+function fmt(d){return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';}
+function calc(){const e=document.getElementById('end').value,n=document.getElementById('notice').value;
+let out=[];
+if(e){const d=new Date(e+'T00:00:00');out.push('만료 2개월 전: '+fmt(addM(d,-2))+'까지 갱신거절 통지가 있었는지 확인하세요.');}
+if(n){const d=new Date(n+'T00:00:00');out.push('묵시적 갱신 뒤 해지 효력: 통지 받은 날부터 3개월 뒤인 '+fmt(addM(d,3))+'입니다.');}
+document.getElementById('result').innerHTML=out.length?out.join('<br>'):'날짜를 하나 이상 넣어 주세요.';}
+const boxes=document.querySelectorAll('label.chk input');
+boxes.forEach(b=>b.addEventListener('change',()=>{
+const done=[...boxes].filter(x=>x.checked).length;
+document.getElementById('prog').textContent=done+' / '+boxes.length+' 완료'+(done===boxes.length?' — 순서를 다 지키셨습니다!':'');}));
+</script></body></html>
